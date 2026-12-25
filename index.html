@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Mess Pass</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #111; }
+  body { display: flex; justify-content: center; align-items: flex-start; }
+  .screen {
+    container-type: inline-size;
+    position: relative;
+    width: min(100vw, 738px);
+    aspect-ratio: 738 / 1535;
+    overflow: hidden;
+    flex: 0 0 auto;
+    background: #eee;
+  }
+  .screen img {
+    display: block; width: 100%; height: 100%; object-fit: fill;
+    user-select: none; -webkit-user-drag: none;
+  }
+  .live-time {
+    position: absolute;
+    left: 30.8%; top: 77.35%; width: 38.4%; height: 4.25%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    color: #159b8e;
+    font-family: "Nunito", "Noto Sans", sans-serif;
+    font-size: clamp(12px, 5.55cqw, 41px);
+    font-weight: 800; letter-spacing: 0; white-space: nowrap;
+    pointer-events: none;
+  }
+  .back-hit {
+    position: absolute; left: 3.5%; top: 5.4%; width: 8.5%; height: 4.4%;
+    border: 0; padding: 0; background: transparent; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <main class="screen" aria-label="Mess Pass">
+    <img src="Mess%20Pass%20%E2%80%94%20Updated%20Student%20Card.jpg" alt="Mess Pass student card">
+    <div class="live-time" id="clock" aria-live="off">02:20:40 PM</div>
+    <button class="back-hit" aria-label="Go back" title="Go back" onclick="if (history.length > 1) { history.back(); } else { window.location.href = './'; }"></button>
+  </main>
+<script>
+(function () {
+  const clock = document.getElementById('clock');
+  const formatter = new Intl.DateTimeFormat('en-IN', {
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: true, timeZone: 'Asia/Kolkata'
+  });
+
+  function tick() {
+    clock.textContent = formatter.format(new Date()).toUpperCase();
+  }
+
+  tick();
+  const msUntilNextSecond = 1000 - (Date.now() % 1000);
+  setTimeout(function () {
+    tick();
+    setInterval(tick, 1000);
+  }, msUntilNextSecond);
+})();
+</script>
+</body>
+</html>
